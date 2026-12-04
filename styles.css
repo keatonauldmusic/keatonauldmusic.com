@@ -590,7 +590,7 @@ main {
 /* Contact Page */
 .contact-split {
   display: flex;
-  align-items: center;
+  align-items: top;
   gap: 4rem;
 }
 
@@ -601,12 +601,6 @@ main {
 .contact-image img {
   width: 100%;
   border-radius: 8px;
-  filter: grayscale(100%);
-  transition: filter 0.5s;
-}
-
-.contact-image img:hover {
-  filter: grayscale(0%);
 }
 
 .contact-info {
@@ -1155,17 +1149,17 @@ display: flex;
   color: var(--brand-red) !important
 }
 
-#beat-request-form {
+form {
   display: flex;
   flex-direction: column;
 }
 
-#beat-request-form fieldset {
+form fieldset {
   display: flex;
   flex-direction: column;
 }
 
-#beat-request-form {
+form {
   * {
     transition: var(--transition-speed);
     font-family: var(--font-body);

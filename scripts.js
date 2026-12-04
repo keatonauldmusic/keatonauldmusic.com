@@ -40,16 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   animatedElements.forEach(el => observer.observe(el));
 
-  // Parse the URL query string
-  const params = new URLSearchParams(window.location.search);
-  const deptValue = params.get("contract");
-
-  // If a parameter exists, find the dropdown and set its value
-  if (deptValue) {
-    const dropdown = document.getElementById("contract");
-    dropdown.value = deptValue;
-  }
-
 
   const tabs = document.querySelectorAll('.tab-btn');
   const track = document.getElementById('track');
@@ -170,9 +160,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-});
-
 // Target all cards on the page using a class name
 const cards = document.querySelectorAll('.steam-card');
 
@@ -233,24 +220,6 @@ function switchBeatView(viewType) {
   }
 }
 
-
-// Get references to the HTML elements
-const selectDropdown = document.getElementById('genre-select');
-const otherInputContainer = document.getElementById('other-genre-container');
-
-// Listen for changes on the dropdown
-selectDropdown.addEventListener('change', function () {
-  // If the selected value is 'other', show the input field; otherwise, hide it
-  if (this.value === 'other') {
-    otherInputContainer.style.display = 'block';
-  } else {
-    otherInputContainer.style.display = 'none';
-  }
-});
-
-
-
-
 const ERROR_TEMPLATES = {
   valueMissing: (name) => `${name} is required.`,
   typeMismatch: (name) => `Please enter a valid ${name.toLowerCase()}.`,
@@ -294,26 +263,3 @@ function validateField(inputEl) {
 }
 
 // --- Wire up listeners exactly the same way ---
-const form = document.getElementById('beat-request-form');
-const fieldsToValidate = form.querySelectorAll('input, select, textarea');
-
-fieldsToValidate.forEach(field => {
-  field.addEventListener('input', () => validateField(field));
-});
-
-form.addEventListener('submit', function (e) {
-  let isFormValid = true;
-
-  fieldsToValidate.forEach(field => {
-    if (!validateField(field)) {
-      isFormValid = false;
-    }
-  });
-
-  if (isFormValid) {
-    window.location.href = "success.html"
-  } else {
-    e.preventDefault();
-    form.querySelector('.invalid')?.focus();
-  }
-});
